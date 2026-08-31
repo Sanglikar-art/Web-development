@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gradients and Shades — Blue & Red</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0d0d12;
+    color: #f2f2f2;
+    padding: 40px 20px;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #0033ff, #ff0033);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  p.subtitle {
+    text-align: center;
+    color: #9a9aa5;
+    margin-bottom: 40px;
+    font-size: 1rem;
+  }
+
+  .section {
+    max-width: 1000px;
+    margin: 0 auto 50px auto;
+  }
+
+  .section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+    padding-left: 10px;
+    border-left: 4px solid #4d79ff;
+  }
+
+  /* ---------- Big directional gradients ---------- */
+  .big-gradient {
+    height: 140px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  }
+
+  .g1 { background: linear-gradient(90deg, #001f66, #3355ff, #ff3355, #660014); }
+  .g2 { background: linear-gradient(135deg, #00133d, #1a3fbf, #7a1fbf, #d61f5c, #4d000f); }
+  .g3 { background: radial-gradient(circle at 30% 30%, #ff4d6d, #b3003c, #001a4d, #000814); }
+  .g4 { background: linear-gradient(90deg, #cce0ff, #6699ff, #3355cc, #802040, #ff6680, #ffd6de); }
+
+  /* ---------- Shade rows: blue ---------- */
+  .shade-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .shade {
+    flex: 1;
+    height: 90px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 8px;
+    font-size: 0.72rem;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  }
+
+  /* Blue shades: near-black navy -> vivid blue -> near-white powder blue */
+  .b1 { background: #00040d; }
+  .b2 { background: #001033; }
+  .b3 { background: #002766; }
+  .b4 { background: #003d99; }
+  .b5 { background: #0055cc; }
+  .b6 { background: #1a75ff; }
+  .b7 { background: #4d94ff; }
+  .b8 { background: #80b3ff; }
+  .b9 { background: #b3d1ff; }
+  .b10 { background: #e6f0ff; color: #001a4d; text-shadow: none; }
+
+  /* Red shades: near-black maroon -> vivid red -> near-white blush */
+  .r1 { background: #0d0202; }
+  .r2 { background: #330a0a; }
+  .r3 { background: #661414; }
+  .r4 { background: #991f1f; }
+  .r5 { background: #cc2929; }
+  .r6 { background: #ff3333; }
+  .r7 { background: #ff6666; }
+  .r8 { background: #000000; }
+  .r9 { background: #ffcccc; color: #4d0000; text-shadow: none; }
+  .r10 { background: #ffe6e6; color: #4d0000; text-shadow: none; }
+
+  /* ---------- Blend gradient: blue to red through purple ---------- */
+  .blend-strip {
+    height: 60px;
+    border-radius: 8px;
+    background: linear-gradient(90deg,
+      #001a4d 0%,
+      #003d99 15%,
+      #1a75ff 30%,
+      #6a3fd9 50%,
+      #d92e6a 70%,
+      #cc2929 85%,
+      #660014 100%);
+    margin-bottom: 30px;
+  }
+
+  /* ---------- Swatch cards with hex labels ---------- */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 10px;
+  }
+
+  .swatch-card {
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1a1a22;
+    border: 1px solid #2a2a35;
+  }
+
+  .swatch-color {
+    height: 70px;
+  }
+
+  .swatch-label {
+    padding: 8px 10px;
+    font-size: 0.75rem;
+  }
+
+  .swatch-label .name { font-weight: 600; display: block; }
+  .swatch-label .hex { color: #9a9aa5; font-family: monospace; }
+
+  footer {
+    text-align: center;
+    color: #6b6b75;
+    font-size: 0.8rem;
+    margin-top: 50px;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Gradients & Shades of Blue and Red</h1>
+  <p class="subtitle">A visual reference for tints, tones, shades, and blended gradients</p>
+
+  <!-- Directional gradients -->
+  <div class="section">
+    <h2>Directional gradients</h2>
+    <div class="big-gradient g1">Left to right — blue → red</div>
+    <div class="big-gradient g2">Diagonal — navy → violet → crimson → maroon</div>
+    <div class="big-gradient g3">Radial — red center fading to deep blue</div>
+    <div class="big-gradient g4">Multi-stop — light blue → blue → wine → red → light red</div>
+  </div>
+
+  <!-- Blue shade scale -->
+  <div class="section">
+    <h2>Shades of blue — dark to light</h2>
+    <div class="shade-row">
+      <div class="shade b1">#00040d</div>
+      <div class="shade b2">#001033</div>
+      <div class="shade b3">#002766</div>
+      <div class="shade b4">#003d99</div>
+      <div class="shade b5">#0055cc</div>
+      <div class="shade b6">#1a75ff</div>
+      <div class="shade b7">#4d94ff</div>
+      <div class="shade b8">#80b3ff</div>
+      <div class="shade b9">#b3d1ff</div>
+      <div class="shade b10">#e6f0ff</div>
+    </div>
+  </div>
+
+  <!-- Red shade scale -->
+  <div class="section">
+    <h2>Shades of red — dark to light</h2>
+    <div class="shade-row">
+      <div class="shade r1">#0d0202</div>
+      <div class="shade r2">#330a0a</div>
+      <div class="shade r3">#661414</div>
+      <div class="shade r4">#991f1f</div>
+      <div class="shade r5">#cc2929</div>
+      <div class="shade r6">#ff3333</div>
+      <div class="shade r7">#ff6666</div>
+      <div class="shade r8">#ff9999</div>
+      <div class="shade r9">#ffcccc</div>
+      <div class="shade r10">#ffe6e6</div>
+    </div>
+  </div>
+
+  <!-- Blend strip -->
+  <div class="section">
+    <h2>Blend: blue → purple → red</h2>
+    <div class="blend-strip"></div>
+  </div>
+
+  <!-- Named swatches -->
+  <div class="section">
+    <h2>Named swatches</h2>
+    <div class="swatch-grid">
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#001a4d;"></div>
+        <div class="swatch-label"><span class="name">Midnight blue</span><span class="hex">#001a4d</span></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#0047ab;"></div>
+        <div class="swatch-label"><span class="name">Cobalt blue</span><span class="hex">#0047ab</span></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#4d94ff;"></div>
+        <div class="swatch-label"><span class="name">Sky blue</span><span class="hex">#4d94ff</span></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#cfe2ff;"></div>
+        <div class="swatch-label"><span class="name">Powder blue</span><span class="hex">#cfe2ff</span></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#4d000f;"></div>
+        <div class="swatch-label"><span class="name">Blood maroon</span><span class="hex">#4d000f</span></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#b30000;"></div>
+        <div class="swatch-label"><span class="name">Crimson red</span><span class="hex">#b30000</span></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#ff5c5c;"></div>
+        <div class="swatch-label"><span class="name">Coral red</span><span class="hex">#ff5c5c</span></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#ffd6d6;"></div>
+        <div class="swatch-label"><span class="name">Blush pink-red</span><span class="hex">#ffd6d6</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Built with pure HTML &amp; CSS — no images used.</footer>
+
+</body>
+</html>
